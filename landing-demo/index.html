@@ -152,6 +152,28 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
 .success p{font-size:15px;color:var(--mid)}
 @media (max-width:980px){.signup-grid{grid-template-columns:1fr}}
 @media (max-width:640px){#signup-form{grid-template-columns:1fr}}
+.signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px);align-items:center}
+.signup-points{list-style:none;margin-top:18px;display:grid;gap:8px}
+.signup-points li{font-size:15px;color:var(--mid);padding-left:22px;position:relative}
+.signup-points li:before{content:"\2713";position:absolute;left:0;color:var(--blue);font-weight:600}
+.formcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.2vw,26px);box-shadow:0 14px 34px rgba(14,17,22,.06);max-width:440px;width:100%}
+#signup-form{display:grid;grid-template-columns:1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--gray);font-weight:600}
+.field input,.field select,.field textarea{font-family:'Mel',sans-serif;font-size:15.5px;color:var(--ink);background:#fff;border:1px solid #d6dae1;border-radius:8px;padding:10px 12px;width:100%;transition:border-color .15s ease,box-shadow .15s ease}
+.field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,87,255,.14)}
+.field input[aria-invalid="true"]{border-color:#c8321f;box-shadow:0 0 0 3px rgba(200,50,31,.1)}
+.err{font-size:12.5px;color:#c8321f;line-height:1.3}
+.err:empty{display:none}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+#signup-form .submit{width:100%;margin-top:2px}
+.formnote{grid-column:1/-1}
+#signup-error{color:#c8321f}
+.success{text-align:center;padding:18px 6px}
+.success .tick{width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:19px;margin:0 auto 12px;font-weight:600}
+.success h3{margin-bottom:6px}
+.success p{font-size:15px;color:var(--mid)}
+@media (max-width:980px){.signup-grid{grid-template-columns:1fr}.formcard{max-width:none}}
 </style>
 </head>
 <body>
@@ -379,12 +401,11 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
     <div class="signup-grid">
       <div>
         <div class="eyebrow">Get started</div>
-        <h2>Tell us about your team.</h2>
-        <p class="sub">One short form. We reply within one business day.</p>
+        <h2>Request a demo.</h2>
+        <p class="sub">Three fields. We reply within one business day.</p>
         <ul class="signup-points">
           <li>Free plan, no card</li>
           <li>Set up in two minutes</li>
-          <li>Cancel anytime</li>
         </ul>
       </div>
       <div class="card formcard">
@@ -395,35 +416,18 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
             <div class="err" data-for="f-name"></div>
           </div>
           <div class="field">
-            <label for="f-email">Work email</label>
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            <div class="err" data-for="f-phone"></div>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
             <input id="f-email" name="email" type="email" autocomplete="email" required>
             <div class="err" data-for="f-email"></div>
-          </div>
-          <div class="field">
-            <label for="f-company">Company</label>
-            <input id="f-company" name="company" type="text" autocomplete="organization" required>
-            <div class="err" data-for="f-company"></div>
-          </div>
-          <div class="field">
-            <label for="f-size">Team size</label>
-            <select id="f-size" name="team_size" required>
-              <option value="">Select</option>
-              <option>1&ndash;5</option>
-              <option>6&ndash;20</option>
-              <option>21&ndash;50</option>
-              <option>51&ndash;200</option>
-              <option>200+</option>
-            </select>
-            <div class="err" data-for="f-size"></div>
-          </div>
-          <div class="field full">
-            <label for="f-msg">Message <span class="opt">(optional)</span></label>
-            <textarea id="f-msg" name="message" rows="3"></textarea>
           </div>
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn submit" type="submit">Send request</button>
           <p class="micro formnote" id="signup-error" hidden></p>
-          <p class="micro formnote">Used only to reply to your request.</p>
         </form>
         <div id="signup-success" class="success" hidden role="status" aria-live="polite">
           <div class="tick">&#10003;</div>
@@ -464,21 +468,20 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
     if (el) { if (msg) { el.setAttribute('aria-invalid', 'true'); } else { el.removeAttribute('aria-invalid'); } }
   }
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  function validPhone(v) { return (v.replace(/[^0-9]/g, '').length >= 7) && /^[+0-9 ()\-]+$/.test(v); }
   function validate() {
     var firstBad = null;
     var name = document.getElementById('f-name');
+    var phone = document.getElementById('f-phone');
     var email = document.getElementById('f-email');
-    var company = document.getElementById('f-company');
-    var size = document.getElementById('f-size');
-    setErr('f-name', ''); setErr('f-email', ''); setErr('f-company', ''); setErr('f-size', '');
+    setErr('f-name', ''); setErr('f-phone', ''); setErr('f-email', '');
     if (name.value.trim().length < 2) { setErr('f-name', 'Please enter your full name.'); firstBad = firstBad || name; }
-    if (!validEmail(email.value.trim())) { setErr('f-email', 'Please enter a valid work email.'); firstBad = firstBad || email; }
-    if (company.value.trim().length < 2) { setErr('f-company', 'Please enter your company.'); firstBad = firstBad || company; }
-    if (!size.value) { setErr('f-size', 'Please choose your team size.'); firstBad = firstBad || size; }
+    if (!validPhone(phone.value.trim())) { setErr('f-phone', 'Please enter a valid phone number.'); firstBad = firstBad || phone; }
+    if (!validEmail(email.value.trim())) { setErr('f-email', 'Please enter a valid email.'); firstBad = firstBad || email; }
     if (firstBad) { firstBad.focus(); return false; }
     return true;
   }
-  ['f-name', 'f-email', 'f-company', 'f-size'].forEach(function (id) {
+  ['f-name', 'f-phone', 'f-email'].forEach(function (id) {
     var el = document.getElementById(id);
     el.addEventListener('input', function () { setErr(id, ''); });
     el.addEventListener('change', function () { setErr(id, ''); });
@@ -489,7 +492,7 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
     if (!validate()) return;
     var fd = new FormData(form);
     fd.append('access_key', ACCESS_KEY);
-    fd.append('subject', 'Landing page request: ' + fd.get('name') + ' (' + fd.get('company') + ')');
+    fd.append('subject', 'Landing page request: ' + fd.get('name'));
     fd.append('from_name', 'Calendly landing page');
     fd.append('replyto', fd.get('email'));
     fd.append('page', location.href);
