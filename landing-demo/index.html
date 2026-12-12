@@ -126,6 +126,32 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
 @media (max-width:980px){.navlinks{display:none}.mnav{display:block}.hero{grid-template-columns:1fr;gap:34px}.book{justify-self:start;max-width:none}.stat3,.steps,.plans,.faq,.feat4{grid-template-columns:1fr}.stat3{gap:22px}.steps{gap:26px}.quote{grid-template-columns:1fr}.plans{gap:14px}.faq{gap:16px}.feat4{gap:14px}}
 @media (max-width:640px){body{font-size:16px}.wrap{padding:0 20px}.nav{height:66px;gap:12px}.navright .signin{display:none}.logo{font-size:22px}.cta-row{flex-direction:column;align-items:stretch}.cta-row .btn{width:100%}.strip{gap:10px 22px}.strip .i{font-size:16px}.book-top{padding:15px 16px}.book-body{padding:16px}.week{gap:4px}.day{padding:7px 0}.day .d{font-size:10px}.day .n2{font-size:16px}.slot{padding:10px 0;font-size:14px}.int-head{flex-direction:column;align-items:flex-start}.final{flex-direction:column;align-items:flex-start}.final .btn{width:100%}.foot .row{flex-direction:column}.pricing-head .micro{text-align:left!important;max-width:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.signup-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,4vw,56px);align-items:start}
+.signup-points{list-style:none;margin-top:22px;display:grid;gap:10px}
+.signup-points li{font-size:15px;color:var(--mid);padding-left:22px;position:relative}
+.signup-points li:before{content:"\2713";position:absolute;left:0;color:var(--blue);font-weight:600}
+.formcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.6vw,30px);box-shadow:0 18px 44px rgba(14,17,22,.06)}
+#signup-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);font-weight:600}
+.field .opt{text-transform:none;letter-spacing:0;color:var(--mute);font-weight:400}
+.field input,.field select,.field textarea{font-family:'Mel',sans-serif;font-size:15.5px;color:var(--ink);background:#fff;border:1px solid #d6dae1;border-radius:8px;padding:11px 13px;width:100%;transition:border-color .15s ease,box-shadow .15s ease}
+.field textarea{resize:vertical;min-height:84px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,87,255,.14)}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:#c8321f;box-shadow:0 0 0 3px rgba(200,50,31,.1)}
+.err{font-size:12.5px;color:#c8321f;line-height:1.3}
+.err:empty{display:none}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+#signup-form .submit{grid-column:1/-1;width:100%;margin-top:4px}
+.formnote{grid-column:1/-1}
+#signup-error{color:#c8321f}
+.success{text-align:center;padding:26px 10px}
+.success .tick{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 14px;font-weight:600}
+.success h3{margin-bottom:8px}
+.success p{font-size:15px;color:var(--mid)}
+@media (max-width:980px){.signup-grid{grid-template-columns:1fr}}
+@media (max-width:640px){#signup-form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -153,7 +179,7 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
             <a href="#faq">Questions</a>
           </div>
         </details>
-        <a class="btn sm" href="#pricing">Get started free</a>
+        <a class="btn sm" href="#signup">Get started free</a>
       </div>
     </div>
   </div>
@@ -165,12 +191,12 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
     <div class="left">
       <div class="eyebrow">For sales teams in the UAE</div>
       <h1>Your clients book straight into your team's calendar.</h1>
-      <p class="sub">No email chain. No double bookings. Calendly works inside the Google or Outlook calendar you already use, so a client can pick a time and be confirmed in one click.</p>
+      <p class="sub">No email chains. No double bookings. One link, one click.</p>
       <div class="cta-row">
-        <a class="btn" href="#pricing">Get started free</a>
+        <a class="btn" href="#signup">Request a demo</a>
         <a class="btn ghost" href="#how">Watch the 40-second demo</a>
       </div>
-      <p class="micro">Free plan. No card required. Set up in under two minutes.</p>
+      <p class="micro">Free plan. No card. Two minutes to set up.</p>
     </div>
     <div class="card book" aria-label="Example booking page">
       <div class="book-top">
@@ -208,9 +234,9 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
     <div class="eyebrow">The cost of the old way</div>
     <h2 class="lead">Three days, fourteen emails,<br>one meeting.</h2>
     <div class="stat3">
-      <div class="c"><div class="num">14</div><p>Emails it takes to agree a time with one client, across one thread that everyone answers at different hours.</p></div>
-      <div class="c"><div class="num">2 days</div><p>From the first reply to a confirmed meeting. The deal waits while the calendar is negotiated.</p></div>
-      <div class="c"><div class="num">0</div><p>Visibility. Nobody can say how long the last enquiry waited, because it happened in an inbox.</p></div>
+      <div class="c"><div class="num">14</div><p>Emails to agree one time.</p></div>
+      <div class="c"><div class="num">2 days</div><p>First reply to confirmed meeting.</p></div>
+      <div class="c"><div class="num">0</div><p>Visibility into what the wait cost.</p></div>
     </div>
   </div>
 </section>
@@ -223,7 +249,7 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
       <div class="step">
         <div class="n">01</div>
         <h3>Connect your calendar</h3>
-        <p>Sign in with Google or Microsoft. Calendly reads your availability and never changes an existing event. About 60 seconds.</p>
+        <p>Google or Microsoft. 60 seconds.</p>
         <div class="diag">
           <div class="mini"><span class="b">Google Calendar</span><span class="ok">Connected &#10003;</span></div>
           <div class="mini"><span>Outlook</span><span class="b">Connect</span></div>
@@ -232,7 +258,7 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
       <div class="step">
         <div class="n">02</div>
         <h3>Share one link</h3>
-        <p>Put it in your email signature, your LinkedIn, your website or a message. The client sees only the times that are actually free.</p>
+        <p>Email, LinkedIn, site or message. Only free slots show.</p>
         <div class="diag">
           <div class="mini"><span class="lnk">calendly.com/omar/30min</span></div>
           <div class="mini"><span>10:30 &middot; 11:30 &middot; 14:00</span><span class="ok">Booked</span></div>
@@ -241,7 +267,7 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
       <div class="step">
         <div class="n">03</div>
         <h3>It is in both calendars</h3>
-        <p>The meeting lands with the video link and reminders attached. No confirmation email to write, no slot to double-check.</p>
+        <p>Video link and reminders attached. Nothing to write.</p>
         <div class="diag">
           <div class="mini"><span class="ev">Tue 15 Dec &middot; 10:30&ndash;11:00<br><span style="color:#5c6470">Zoom link attached &middot; reminder set</span></span></div>
         </div>
@@ -252,12 +278,12 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
 <section class="tint" id="features">
   <div class="wrap">
     <div class="eyebrow">What you get</div>
-    <h2 class="lead">Everything that happens before,<br>during and after the meeting.</h2>
+    <h2 class="lead">Everything before, during<br>and after the meeting.</h2>
     <div class="feat4">
-      <div class="f"><div class="ico">01</div><h3>Reminders that cut no-shows</h3><p>Automatic reminders 24 hours and one hour before the call, with the video link in the message. One setting, fewer empty hours.</p></div>
-      <div class="f"><div class="ico">02</div><h3>Routing that ends the shared inbox</h3><p>Five enquiries, five reps. Round-robin sends each lead to the next available person, with rules for who gets what.</p></div>
-      <div class="f"><div class="ico">03</div><h3>Payment before the call</h3><p>Charge a deposit, sell a package or send an invoice as part of booking, through Stripe or PayPal.</p></div>
-      <div class="f"><div class="ico">04</div><h3>Recaps after it</h3><p>Notes, action items and a drafted follow-up, so the next step leaves the meeting with you instead of waiting for Friday.</p></div>
+      <div class="f"><div class="ico">01</div><h3>Reminders that cut no-shows</h3><p>24 hours and one hour before. Video link inside.</p></div>
+      <div class="f"><div class="ico">02</div><h3>Routing that ends the shared inbox</h3><p>Five enquiries, five reps. Round-robin with rules.</p></div>
+      <div class="f"><div class="ico">03</div><h3>Payment before the call</h3><p>Deposit, package or invoice at booking. Stripe or PayPal.</p></div>
+      <div class="f"><div class="ico">04</div><h3>Recaps after it</h3><p>Notes, action items, drafted follow-up.</p></div>
     </div>
   </div>
 </section>
@@ -269,7 +295,7 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
         <div class="eyebrow">Integrations</div>
         <h3>Nothing to migrate. It plugs into what you already run.</h3>
       </div>
-      <p class="micro" style="max-width:320px">If it is in your stack, it is probably on this list. And if it is not, the meeting still lands in the calendar.</p>
+      <p class="micro" style="max-width:320px">If it is in your stack, it is probably here.</p>
     </div>
     <div class="int">
       <span class="chip">Google Calendar</span><span class="chip">Outlook</span><span class="chip">Microsoft 365</span><span class="chip">Zoom</span><span class="chip">Google Meet</span><span class="chip">Microsoft Teams</span><span class="chip">Salesforce</span><span class="chip">HubSpot</span><span class="chip">Stripe</span><span class="chip">PayPal</span><span class="chip">Mailchimp</span><span class="chip">Marketo</span>
@@ -283,9 +309,9 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
     <h2 class="lead">Teams that live in their calendars.</h2>
     <div class="quote">
       <div class="qbox">
-        <div class="q">&ldquo;Before, an enquiry sat in a shared inbox until someone felt like answering it. Now the client picks a time and it is in the rep's calendar before I see the email.&rdquo;</div>
+        <div class="q">&ldquo;An enquiry used to sit in a shared inbox. Now the client picks a time and it is in the rep's calendar.&rdquo;</div>
         <div class="who">Customer name &middot; Sales Manager &middot; company, Dubai</div>
-        <div class="qnote">Placeholder: replace with a real, permissioned quote and one number (response time, meetings booked, no-shows). Never publish an invented testimonial.</div>
+        <div class="qnote">Placeholder. Replace with a real, permissioned quote and one number. Never publish an invented testimonial.</div>
       </div>
       <div class="logos">
         <div class="eyebrow" style="color:#8b929c">Customer logos</div>
@@ -294,7 +320,7 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
           <div class="b">logo 3</div><div class="b">logo 4</div>
           <div class="b">logo 5</div><div class="b">logo 6</div>
         </div>
-        <p class="qnote">Use only logos you have written permission to display. Until then, show the G2 rating and review count instead.</p>
+        <p class="qnote">Logos only with written permission.</p>
       </div>
     </div>
   </div>
@@ -307,7 +333,7 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
         <div class="eyebrow">Pricing</div>
         <h2>Free to start. $10 a seat when it works.</h2>
       </div>
-      <p class="micro" style="max-width:330px;text-align:right">Billed yearly. Monthly billing is $12 for Standard and $20 for Teams. Prices from calendly.com/pricing, December 2026.</p>
+      <p class="micro" style="max-width:330px;text-align:right">Yearly. Monthly: $12 Standard, $20 Teams. Prices from calendly.com/pricing, December 2026.</p>
     </div>
     <div class="plans">
       <div class="plan">
@@ -323,7 +349,7 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
         <ul><li>Round-robin and team scheduling</li><li>Qualify and route leads</li><li>Meetings pushed to Salesforce</li><li>Advanced admin controls</li><li>Optional SSO add-on</li></ul>
       </div>
     </div>
-    <p class="micro" style="margin-top:18px">A five-person team on Teams is $960 a year at the yearly rate &mdash; roughly the value of one meeting that does not go cold.</p>
+    <p class="micro" style="margin-top:18px">Five seats on Teams: $960 a year.</p>
   </div>
 </section>
 <section class="tint" id="faq">
@@ -331,19 +357,80 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
     <div class="eyebrow">Questions</div>
     <h2 class="lead">Six questions everyone asks.</h2>
     <div class="faq">
-      <div class="qa"><div class="q">We already use Google Calendar.</div><div class="a">That is the point. Calendly reads that calendar and writes the meeting back into it. Nobody changes tools, nothing is migrated, and the team keeps working exactly as it does today.</div></div>
-      <div class="qa"><div class="q">We already pay for Microsoft 365 &mdash; is Bookings not enough?</div><div class="a">For a single booking page, it can be. Bookings does not distribute leads across reps, run team routing rules or push the meeting into a CRM. If you need those, it is a different tool.</div></div>
-      <div class="qa"><div class="q">Is this not one more tool the team will ignore?</div><div class="a">Start with five seats and one event type. If the time from enquiry to meeting has not moved in two weeks, cancel. The pilot is the test, not the demo.</div></div>
-      <div class="qa"><div class="q">Can I decide this without IT?</div><div class="a">Yes. It connects with a Google or Microsoft sign-in and needs no installation. SSO, domain control and audit logs are there when a larger team needs them.</div></div>
-      <div class="qa"><div class="q">What does it cost for my team?</div><div class="a">Free for one person. $10 a seat a month on Standard, $16 on Teams, both at the yearly rate. A five-person team on Teams is $960 a year.</div></div>
-      <div class="qa"><div class="q">What if we already use a CRM?</div><div class="a">It syncs with Salesforce and HubSpot rather than replacing them. Meetings appear on the record, and routing rules can follow the CRM's own data.</div></div>
+      <div class="qa"><div class="q">We already use Google Calendar.</div><div class="a">It reads that calendar and writes the meeting back. Nothing migrates.</div></div>
+      <div class="qa"><div class="q">We already pay for Microsoft 365 &mdash; is Bookings not enough?</div><div class="a">For one booking page, yes. Not for routing leads or CRM sync.</div></div>
+      <div class="qa"><div class="q">Is this not one more tool the team will ignore?</div><div class="a">Start with five seats and one event type. Cancel in two weeks.</div></div>
+      <div class="qa"><div class="q">Can I decide this without IT?</div><div class="a">Yes. Google or Microsoft sign-in, no install.</div></div>
+      <div class="qa"><div class="q">What does it cost for my team?</div><div class="a">$0 for one. $10 a seat on Standard, $16 on Teams. Five seats: $960 a year.</div></div>
+      <div class="qa"><div class="q">What if we already use a CRM?</div><div class="a">It syncs with Salesforce and HubSpot. Meetings land on the record.</div></div>
     </div>
     <div class="final">
       <div>
         <h2>Start free.<br>Invite your team when it works.</h2>
-        <p>No card required. Connect your calendar, create one link, and send it to a client today.</p>
+        <p>No card required.</p>
       </div>
-      <a class="btn" href="#pricing">Get started free</a>
+      <a class="btn" href="#signup">Request a demo</a>
+    </div>
+  </div>
+</section>
+
+<section id="signup">
+  <div class="wrap">
+    <div class="signup-grid">
+      <div>
+        <div class="eyebrow">Get started</div>
+        <h2>Tell us about your team.</h2>
+        <p class="sub">One short form. We reply within one business day.</p>
+        <ul class="signup-points">
+          <li>Free plan, no card</li>
+          <li>Set up in two minutes</li>
+          <li>Cancel anytime</li>
+        </ul>
+      </div>
+      <div class="card formcard">
+        <form id="signup-form" novalidate>
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2">
+            <div class="err" data-for="f-name"></div>
+          </div>
+          <div class="field">
+            <label for="f-email">Work email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <div class="err" data-for="f-email"></div>
+          </div>
+          <div class="field">
+            <label for="f-company">Company</label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" required>
+            <div class="err" data-for="f-company"></div>
+          </div>
+          <div class="field">
+            <label for="f-size">Team size</label>
+            <select id="f-size" name="team_size" required>
+              <option value="">Select</option>
+              <option>1&ndash;5</option>
+              <option>6&ndash;20</option>
+              <option>21&ndash;50</option>
+              <option>51&ndash;200</option>
+              <option>200+</option>
+            </select>
+            <div class="err" data-for="f-size"></div>
+          </div>
+          <div class="field full">
+            <label for="f-msg">Message <span class="opt">(optional)</span></label>
+            <textarea id="f-msg" name="message" rows="3"></textarea>
+          </div>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn submit" type="submit">Send request</button>
+          <p class="micro formnote" id="signup-error" hidden></p>
+          <p class="micro formnote">Used only to reply to your request.</p>
+        </form>
+        <div id="signup-success" class="success" hidden role="status" aria-live="polite">
+          <div class="tick">&#10003;</div>
+          <h3>Request sent.</h3>
+          <p id="success-line">Thanks. We will reply within one business day.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -362,5 +449,74 @@ footer.foot{border-top:1px solid var(--hair);padding:30px 0 44px;margin-top:64px
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var form = document.getElementById('signup-form');
+  if (!form) return;
+  var okBox = document.getElementById('signup-success');
+  var btn = form.querySelector('button[type="submit"]');
+  var note = document.getElementById('signup-error');
+  var ACCESS_KEY = '2b04bf92-e1fd-494a-bbd0-1a8e40741526';
+  function setErr(id, msg) {
+    var el = document.getElementById(id);
+    var slot = form.querySelector('.err[data-for="' + id + '"]');
+    if (slot) slot.textContent = msg || '';
+    if (el) { if (msg) { el.setAttribute('aria-invalid', 'true'); } else { el.removeAttribute('aria-invalid'); } }
+  }
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  function validate() {
+    var firstBad = null;
+    var name = document.getElementById('f-name');
+    var email = document.getElementById('f-email');
+    var company = document.getElementById('f-company');
+    var size = document.getElementById('f-size');
+    setErr('f-name', ''); setErr('f-email', ''); setErr('f-company', ''); setErr('f-size', '');
+    if (name.value.trim().length < 2) { setErr('f-name', 'Please enter your full name.'); firstBad = firstBad || name; }
+    if (!validEmail(email.value.trim())) { setErr('f-email', 'Please enter a valid work email.'); firstBad = firstBad || email; }
+    if (company.value.trim().length < 2) { setErr('f-company', 'Please enter your company.'); firstBad = firstBad || company; }
+    if (!size.value) { setErr('f-size', 'Please choose your team size.'); firstBad = firstBad || size; }
+    if (firstBad) { firstBad.focus(); return false; }
+    return true;
+  }
+  ['f-name', 'f-email', 'f-company', 'f-size'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', function () { setErr(id, ''); });
+    el.addEventListener('change', function () { setErr(id, ''); });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    note.hidden = true;
+    if (!validate()) return;
+    var fd = new FormData(form);
+    fd.append('access_key', ACCESS_KEY);
+    fd.append('subject', 'Landing page request: ' + fd.get('name') + ' (' + fd.get('company') + ')');
+    fd.append('from_name', 'Calendly landing page');
+    fd.append('replyto', fd.get('email'));
+    fd.append('page', location.href);
+    btn.disabled = true;
+    var label = btn.textContent;
+    btn.textContent = 'Sending...';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.success) {
+          var first = String(fd.get('name') || '').split(' ')[0];
+          document.getElementById('success-line').textContent = 'Thanks, ' + first + '. We will reply within one business day.';
+          form.hidden = true;
+          okBox.hidden = false;
+          okBox.scrollIntoView({ block: 'center' });
+        } else {
+          throw new Error((data && data.message) || 'failed');
+        }
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = label;
+        note.hidden = false;
+        note.textContent = 'Could not send just now. Please try again in a moment.';
+      });
+  });
+})();
+</script>
 </body>
 </html>
