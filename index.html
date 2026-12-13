@@ -31,8 +31,10 @@
   try {
     var t = localStorage.getItem('av-theme');
     document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    if ((location.hash || '').replace(/^#\/?/, '') === 'order') document.documentElement.setAttribute('data-page', 'order');
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'dark');
+    if ((location.hash || '').replace(/^#\/?/, '') === 'order') document.documentElement.setAttribute('data-page', 'order');
   }
 </script>
 <style>
